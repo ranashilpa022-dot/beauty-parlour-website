@@ -1,11 +1,19 @@
 const mongoose = require("mongoose");
 
 const bookingSchema = new mongoose.Schema({
-  userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
-  serviceId: { type: mongoose.Schema.Types.ObjectId, ref: "Service" },
+
+  name: String,
+  email: String,
+  serviceName: String,
+  price: Number,
   date: String,
   time: String,
-  status: { type: String, default: "Pending" }
+
+  status: {
+    type: String,
+    default: "Confirmed"
+  }
+
 });
 
 module.exports = mongoose.model("Booking", bookingSchema);

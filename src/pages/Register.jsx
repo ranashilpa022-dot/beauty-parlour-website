@@ -2,7 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import "./Login.css"; // Can use same styles
+import "./Login.css"; 
 
 function Registration() {
   const [name, setName] = useState("");

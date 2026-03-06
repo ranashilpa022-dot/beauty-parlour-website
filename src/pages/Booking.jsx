@@ -3,15 +3,17 @@ import { useState, useEffect } from "react";
 import "./Booking.css";
 
 function Booking() {
+
   const { id } = useParams();
   const navigate = useNavigate();
 
   const [service, setService] = useState(null);
+
   const [form, setForm] = useState({
     name: "",
     email: "",
     date: "",
-    time: "",
+    time: ""
   });
 
   const services = [
@@ -23,41 +25,57 @@ function Booking() {
     { _id: "6", name: "Pedicure", price: 900 },
     { _id: "7", name: "Hair Coloring", price: 3000 },
     { _id: "8", name: "Keratin Treatment", price: 6000 },
-    { _id: "9", name: "Threading", price: 100 },
+    { _id: "9", name: "Threading", price: 100 }
   ];
 
   useEffect(() => {
+
     const token = localStorage.getItem("token");
+
     if (!token) {
       alert("Please login to book a service ❗");
       navigate("/login");
       return;
     }
 
-    // Autofill user info
     try {
+
       const userStr = localStorage.getItem("user");
+
       if (userStr) {
+
         const user = JSON.parse(userStr);
+
         setForm((prev) => ({
           ...prev,
           name: user.name || "",
-          email: user.email || "",
+          email: user.email || ""
         }));
+
       }
+
     } catch (err) {
+
       console.log("Error reading user data");
+
     }
 
     const selectedService = services.find((s) => s._id === id);
     setService(selectedService);
+
   }, [id, navigate]);
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value
+    });
+
   };
 
-  const handleBooking = (e) => {
+  const handleBooking = async (e) => {
+
     e.preventDefault();
 
     if (!form.name || !form.email || !form.date || !form.time) {
@@ -71,38 +89,74 @@ function Booking() {
     }
 
     const bookingData = {
-      id: Date.now(),
+      name: form.name,
+      email: form.email,
       serviceName: service.name,
       price: service.price,
-      ...form,
-      status: "Confirmed",
+      date: form.date,
+      time: form.time
     };
 
-    const existingBookings =
-      JSON.parse(localStorage.getItem("bookings")) || [];
+    try {
 
-    existingBookings.push(bookingData);
-    localStorage.setItem("bookings", JSON.stringify(existingBookings));
+      const res = await fetch("http://localhost:5000/api/bookings", {
 
-    alert("Booking Successful ✅");
-    navigate("/dashboard");
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(bookingData)
+
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+
+        alert("Booking Successful ✅");
+        navigate("/dashboard");
+
+      } else {
+
+        alert("Booking Failed ❌");
+
+      }
+
+    } catch (error) {
+
+      console.log(error);
+      alert("Server Error ❌");
+
+    }
+
   };
 
   if (!service) {
+
     return (
       <div className="booking-container">
         <h2>Loading Service...</h2>
       </div>
     );
+
   }
 
   return (
+
     <div className="booking-container fade-in">
+
       <div className="booking-card glass-card slide-up">
+
         <h2>Book {service.name} 💅</h2>
-        <p className="service-price">Price: ₹{service.price}</p>
+
+        <p className="service-price">
+          Price: ₹{service.price}
+        </p>
 
         <form onSubmit={handleBooking}>
+
           <input
             type="text"
             name="name"
@@ -140,10 +194,15 @@ function Booking() {
           <button type="submit" className="pay-btn">
             Confirm Booking
           </button>
+
         </form>
+
       </div>
+
     </div>
+
   );
+
 }
 
 export default Booking;
