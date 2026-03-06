@@ -1,0 +1,145 @@
+/* ================= REGISTER CONTAINER ================= */
+
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 120px 20px 60px;
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Glow Effect */
+.register-container::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: rgba(255, 105, 180, 0.3);
+  filter: blur(150px);
+  border-radius: 50%;
+  top: -100px;
+  right: -100px;
+}
+
+/* ================= REGISTER CARD ================= */
+
+.register-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 50px 40px;
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  transition: all 0.4s ease;
+  z-index: 1;
+}
+
+.register-card:hover {
+  transform: translateY(-8px);
+}
+
+/* ================= TEXT ================= */
+
+.register-card h2 {
+  margin-bottom: 10px;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.register-card p {
+  margin-bottom: 30px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+}
+
+/* ================= FORM ================= */
+
+.register-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ================= INPUT ================= */
+
+.register-card input {
+  padding: 14px 18px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  outline: none;
+  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  transition: 0.3s ease;
+}
+
+.register-card input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.register-card input:focus {
+  border-color: #ff6ec7;
+  box-shadow: 0 0 15px rgba(255, 110, 199, 0.5);
+}
+
+/* ================= BUTTON ================= */
+
+.register-card button {
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(45deg, #ff6ec7, #ff1493);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.register-card button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(255, 20, 147, 0.4);
+}
+
+.register-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ================= ERROR TEXT ================= */
+
+.error-text {
+  color: #ff6b6b;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .register-card {
+    padding: 40px 25px;
+  }
+
+  .register-card h2 {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-card {
+    padding: 30px 20px;
+  }
+
+  .register-card h2 {
+    font-size: 1.5rem;
+  }
+}

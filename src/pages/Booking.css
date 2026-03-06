@@ -1,0 +1,200 @@
+/* ================= BOOKING CONTAINER ================= */
+
+.booking-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  padding: 120px 20px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fade In Animation */
+.fade-in {
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ================= BOOKING CARD ================= */
+
+.booking-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 45px 40px;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 25px;
+  box-shadow: 0 20px 45px rgba(255, 20, 147, 0.15);
+  text-align: center;
+  transition: all 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Slide Up Animation */
+.slide-up {
+  animation: slideUp 0.7s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.booking-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 60px rgba(255, 20, 147, 0.25);
+}
+
+/* ================= HEADING ================= */
+
+.booking-card h2 {
+  color: #ff1493;
+  margin-bottom: 10px;
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.service-price {
+  color: #555;
+  margin-bottom: 25px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* ================= FORM ================= */
+
+.booking-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ================= INPUT ================= */
+
+.booking-card input,
+.booking-card select,
+.booking-card textarea {
+  padding: 14px 18px;
+  border-radius: 35px;
+  border: 1px solid #ddd;
+  outline: none;
+  width: 100%;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  background: #fff;
+}
+
+.booking-card textarea {
+  border-radius: 20px;
+  resize: none;
+}
+
+.booking-card input:focus,
+.booking-card select:focus,
+.booking-card textarea:focus {
+  border-color: #ff69b4;
+  box-shadow: 0 0 12px rgba(255, 105, 180, 0.3);
+  transform: scale(1.02);
+}
+
+/* ================= BUTTON ================= */
+
+.pay-btn {
+  padding: 14px;
+  border-radius: 35px;
+  border: none;
+  background: linear-gradient(45deg, #ff69b4, #ff1493);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pay-btn:hover {
+  transform: scale(1.07);
+  box-shadow: 0 12px 25px rgba(255, 20, 147, 0.35);
+}
+
+.pay-btn:active {
+  transform: scale(0.98);
+}
+
+/* ================= RESPONSIVE BREAKPOINTS ================= */
+
+/* 4K Screens */
+@media (min-width: 1600px) {
+  .booking-card {
+    max-width: 480px;
+    padding: 55px;
+  }
+
+  .booking-card h2 {
+    font-size: 2.2rem;
+  }
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+  .booking-card {
+    max-width: 400px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .booking-container {
+    padding: 100px 15px 50px;
+  }
+
+  .booking-card {
+    padding: 35px 25px;
+  }
+
+  .booking-card h2 {
+    font-size: 1.6rem;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .booking-card {
+    padding: 30px 20px;
+  }
+
+  .booking-card h2 {
+    font-size: 1.4rem;
+  }
+
+  .pay-btn {
+    font-size: 0.9rem;
+  }
+}
+
+/* Extra Small Devices */
+@media (max-width: 360px) {
+  .booking-card {
+    padding: 25px 15px;
+  }
+
+  .booking-card h2 {
+    font-size: 1.2rem;
+  }
+}

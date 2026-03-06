@@ -1,0 +1,212 @@
+/* ================= HERO SECTION ================= */
+
+.home {
+  min-height: 100vh;
+  width: 100%;
+  background: url("/images/image copy 3.png") center center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding-top: 80px;
+  overflow: hidden;
+}
+
+/* Dark Luxury Overlay */
+.overlay {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(15, 15, 25, 0.75),
+    rgba(30, 0, 40, 0.75)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  backdrop-filter: blur(2px);
+}
+
+/* ================= GLASS CONTENT CARD ================= */
+
+.home-content {
+  text-align: center;
+  color: #fff;
+  max-width: 800px;
+  width: 100%;
+  padding: 60px 50px;
+  border-radius: 30px;
+  background: linear-gradient(
+    rgba(15, 15, 25, 0.75),
+    rgba(30, 0, 40, 0.75)
+  );
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+  transition: 0.4s ease;
+}
+
+.home-content:hover {
+  transform: translateY(-8px);
+}
+
+/* ================= HEADING ================= */
+
+.home-content h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.home-content span {
+  background: linear-gradient(45deg, #ff6ec7, #ff1493);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================= PARAGRAPH ================= */
+
+.home-content p {
+  font-size: 1.15rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+/* ================= BUTTONS ================= */
+
+.home-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 14px 32px;
+  border-radius: 40px;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+  min-width: 170px;
+  font-weight: 600;
+}
+
+/* Primary Button */
+.primary-btn {
+  background: linear-gradient(45deg, #ff6ec7, #ff1493);
+  color: #fff;
+}
+
+.primary-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 12px 25px rgba(255, 20, 147, 0.4);
+}
+
+/* Secondary Button */
+.secondary-btn {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+}
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-4px) scale(1.05);
+}
+
+/* ================= RESPONSIVE BREAKPOINTS ================= */
+
+/* 4K Screens */
+@media (min-width: 1600px) {
+  .home-content h1 {
+    font-size: 3.8rem;
+  }
+
+  .home-content p {
+    font-size: 1.4rem;
+  }
+}
+
+/* Laptops */
+@media (max-width: 1200px) {
+  .home-content h1 {
+    font-size: 2.6rem;
+  }
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+  .home-content {
+    padding: 45px 30px;
+  }
+
+  .home-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .home-content p {
+    font-size: 1.05rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .overlay {
+    padding: 30px 15px;
+  }
+
+  .home-content {
+    padding: 35px 25px;
+  }
+
+  .home-content h1 {
+    font-size: 1.9rem;
+  }
+
+  .home-content p {
+    font-size: 1rem;
+  }
+
+  .home-buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    width: 100%;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .home-content h1 {
+    font-size: 1.6rem;
+  }
+
+  .home-content p {
+    font-size: 0.9rem;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    padding: 12px 22px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Extra Small */
+@media (max-width: 360px) {
+  .home-content h1 {
+    font-size: 1.4rem;
+  }
+
+  .home-content p {
+    font-size: 0.85rem;
+  }
+}

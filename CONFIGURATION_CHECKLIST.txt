@@ -1,0 +1,156 @@
+📋 PARLOUR WEBSITE - CONFIGURATION CHECKLIST
+
+============================================
+✅ BACKEND SETUP (WHAT'S ALREADY DONE)
+============================================
+
+[✅] Nodemailer installed
+[✅] Email service created (emailService.js)
+[✅] Auth routes updated with email integration
+[✅] Dashboard updated to show user data
+[✅] Password hashing configured (bcryptjs)
+[✅] JWT token authentication setup
+[✅] CORS enabled
+[✅] MongoDB integration ready
+
+============================================
+⚠️ YOUR TASKS (DO THIS NOW)
+============================================
+
+STEP 1: MONGODB SETUP
+[ ] Go to mongodb.com/cloud/atlas
+[ ] Create free account
+[ ] Create free cluster
+[ ] Wait for cluster activation (10-15 min)
+[ ] Get connection string
+[ ] Update .env MONGO_URI with your string
+
+STEP 2: GMAIL SETUP
+[ ] Open myaccount.google.com/security
+[ ] Enable 2-Step Verification
+[ ] Go to App passwords
+[ ] Generate new app password
+[ ] Copy 16-character password
+[ ] Update .env EMAIL_PASSWORD with it
+[ ] Update .env EMAIL_USER with your Gmail
+
+STEP 3: START BACKEND
+[ ] Open terminal
+[ ] cd parlour-backend
+[ ] npm run dev
+[ ] See "MongoDB Connected" ✅
+[ ] See "Server running on port 5000" ✅
+
+STEP 4: TEST REGISTRATION
+[ ] Go to http://localhost:5174
+[ ] Click Register
+[ ] Fill name, email, password
+[ ] Click Register button
+[ ] Check for success message
+[ ] Check your email for welcome email
+
+STEP 5: TEST LOGIN
+[ ] Go to Login page
+[ ] Enter registered email & password
+[ ] Click Login
+[ ] Should see welcome message
+[ ] Check email for login notification
+[ ] Dashboard should load with your info
+
+STEP 6: VERIFY DASHBOARD
+[ ] See your name in dashboard
+[ ] See your email in dashboard
+[ ] Logout button should work
+[ ] When logout, navbar updates
+
+============================================
+🎯 EXPECTED RESULTS
+============================================
+
+✅ Registration:
+  - Success message appears
+  - Welcome email received in inbox
+  - Redirects to login page
+  - Data saved in MongoDB
+  - User can login
+
+✅ Login:
+  - Success message appears
+  - Login notification email received
+  - Dashboard shows user's name & email
+  - Token stored in localStorage
+  - User can book services
+
+✅ Dashboard:
+  - User profile card visible
+  - Name and email displayed
+  - Logout button functional
+  - Navbar updates on logout
+  - Can navigate to other pages
+
+✅ Booking:
+  - Services visible
+  - User's name auto-filled
+  - User's email auto-filled
+  - Can select date & time
+  - Can complete booking
+
+============================================
+📁 IMPORTANT FILES
+============================================
+
+Configuration:
+- parlour-backend/.env
+
+Backend:
+- parlour-backend/server.js
+- parlour-backend/routes/authRoutes.js
+- parlour-backend/services/emailService.js
+- parlour-backend/middleware/authMiddleware.js
+
+Frontend:
+- src/pages/Login.jsx
+- src/pages/Register.jsx
+- src/pages/Booking.jsx
+- src/components/Dashboard.jsx
+- src/components/Navbar.jsx
+
+============================================
+🆘 QUICK FIXES
+============================================
+
+If MongoDB won't connect:
+1. Check connection string is correct
+2. Check username & password in string
+3. In MongoDB Atlas → Network Access
+4. Click "Add Current IP"
+5. Or "Add 0.0.0.0/0" to allow all (dev only)
+
+If emails not sending:
+1. Check EMAIL_USER is correct Gmail
+2. Check EMAIL_PASSWORD is app password (16 char)
+3. NOT your regular Gmail password
+4. Enable 2FA on Gmail first
+5. Try generating new app password
+
+If port 5000 is in use:
+1. Open terminal
+2. netstat -ano | findstr :5000
+3. taskkill /PID [PID_NUMBER] /F
+4. Or restart computer
+
+============================================
+✨ YOU'RE ALL SET!
+============================================
+
+Once you complete the checklist above, your
+entire website will be:
+
+✅ Real login/registration
+✅ Database integration
+✅ Email notifications
+✅ User dashboard with data
+✅ Booking system
+✅ Production-ready
+
+Good luck! 🚀

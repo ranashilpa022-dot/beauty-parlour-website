@@ -1,0 +1,23 @@
+/* ================= GLOBAL GLASS BACKGROUND ================= */
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #ff9ad5, #ffcce6, #ffffff);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+#root {
+  width: 100%;
+}
